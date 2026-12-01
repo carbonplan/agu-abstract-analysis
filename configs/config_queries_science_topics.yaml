@@ -1,0 +1,60 @@
+# AGU Abstracts - query configuration (used only by scripts/flag.py, passed as its first argument)
+
+# Query groups: each key is a topic name, each value is a list of rules.
+# One match_<group> flag column per group, True if ANY of its rules matches.
+#
+# A rule is either a plain phrase, which matches if the phrase appears:
+#     - enhanced rock weathering
+# or a phrase with conditions:
+#     - phrase: enhanced weathering
+#       also_needs_any: [co2 removal, carbon dioxide removal]  # at least one must also appear
+#       unless_any: [paleoclimate, glacial]                    # none of these may appear
+#
+# Phrases are searched for in the title + abstract text, as whole phrases:
+# case-insensitive, any spaces/hyphens between words, nothing extra inside a word
+# ("geoengineering" doesn't match "geo-engineering"; add "geo engineering" for that).
+# En/em dashes and other Unicode dashes count as hyphens. Plurals only where marked:
+# "intervention(s)" matches "intervention" and "interventions".
+
+queries:
+  wildfire:
+    - wildfire(s)
+    - phrase: fire(s)
+      unless_any: [ring of fire, fire fountain(s), fire fountaining, fagradalsfjall, sundhnúkur, sundhnukur, krafla, hverfjall, laki, fire hose, fire and brimstone, fire hydrant(s), fire station(s), elmo's fire]
+    - pyrocumulonimbus
+
+  methane:
+    - phrase: methane
+      unless_any: [methane sulfonic acid, methane sulphonic acid, methane sulfonate(s), methane sulphonate(s), methane sulfinate, methane thiol, methane propellant, liquid oxygen]
+    - ch4
+
+  atmospheric_rivers:
+    - atmospheric river(s)
+
+  aerosol_cloud_interactions:
+     - aerosol cloud interaction(s)
+     - Twomey effect
+     - cloud condensation nuclei
+
+  slr:
+     - sea level rise
+     - sea level change(s)
+
+  land_atm_interactions:
+     - land atmosphere
+     - land atmosphere
+     - biosphere atmosphere
+
+  permafrost:
+    - permafrost
+
+
+query_nesting:
+  comparison_science_topics:
+    - wildfire
+    - methane
+    - atmospheric_rivers
+    - aerosol_cloud_interactions
+    - slr
+    - land_atm_interactions
+    - permafrost

@@ -1,0 +1,405 @@
+# AGU Abstracts - query configuration (used only by scripts/flag.py, passed as its first argument)
+
+# Query groups: each key is a topic name, each value is a list of rules.
+# One match_<group> flag column per group, True if ANY of its rules matches.
+#
+# A rule is either a plain phrase, which matches if the phrase appears:
+#     - enhanced rock weathering
+# or a phrase with conditions:
+#     - phrase: enhanced weathering
+#       also_needs_any: [co2 removal, carbon dioxide removal]  # at least one must also appear
+#       unless_any: [paleoclimate, glacial]                    # none of these may appear
+#
+# Phrases are searched for in the title + abstract text, as whole phrases:
+# case-insensitive, any spaces/hyphens between words, nothing extra inside a word
+# ("geoengineering" doesn't match "geo-engineering"; add "geo engineering" for that).
+# En/em dashes and other Unicode dashes count as hyphens. Plurals only where marked:
+# "intervention(s)" matches "intervention" and "interventions".
+
+queries:
+  sai:
+    - phrase: stratospheric aerosol injection(s)
+      unless_any: [nuclear conflict]
+    - stratospheric aerosol intervention
+    - g6sulfur
+    - stratospheric sulfate aerosol intervention
+    - stratospheric sulfate intervention
+    - stratospheric sulfate injection(s)
+    - stratospheric sulphur injection(s)
+    - sulfur aerosol injection(s)
+    - stratospheric climate engineering
+    - phrase: stratospheric aerosol(s)
+      also_needs_any: [solar radiation management, solar radiation modification, srm, geoengineering, climate engineering, climate intervention]
+    - phrase: sulfur injection(s)
+      also_needs_any: [solar radiation management, solar radiation modification, srm, geoengineering, climate engineering, climate intervention]
+    - phrase: so2 injection(s)
+      also_needs_any: [solar radiation management, solar radiation modification, srm, geoengineering, climate engineering, climate intervention]
+    - phrase: calcium carbonate
+      also_needs_any: [solar radiation management, solar radiation modification, srm]
+    - phrase: geoengineering
+      also_needs_any: [stratospheric, sulfate, so2, stratosphere, sulfur, g6sulfur, g3, g4, g6-1.5k-sai, GLENS, HiLLA]
+      unless_any: [rocket(s), nuclear winter, nuclear weapons]
+    - phrase: geo engineering
+      also_needs_any: [stratospheric, sulfate, so2, stratosphere, sulfur, g6sulfur, g3, g4, g6-1.5k-sai, GLENS, HiLLA]
+    - sai technologies
+    - phrase: injecting sulfate aerosol(s)
+      unless_any: [volcanic eruptions]
+    - phrase: stratospheric injection of so2
+      unless_any: [eruption]
+    - phrase: sai
+      also_needs_any: [deployment, geoengineering, srm, solar radiation modification, solar radiation management, climate intervention, global cooling]
+
+  mcb:
+    - marine cloud brightening
+    - marine sky brightening
+    - marine cloudbrightening
+    - phrase: mcb
+      also_needs_any: [cloud(s)]
+      unless_any: [conveyor belt]
+
+  other_cloud_mods:
+    - phrase: cirrus cloud thinning
+      also_needs_any: [geoengineering, climate engineering, climate intervention(s), srm, solar radiation management, solar radiation modification, seeding, cooling]
+    - phrase: cirrus thinning
+      also_needs_any: [geoengineering, climate engineering, climate intervention(s), srm, solar radiation management, solar radiation modification, seeding, cooling]
+    - cirrus cloud seeding
+    - mixed phase cloud thinning
+    - cirrus cloud modification
+
+  sunshades:
+    - phrase: sunshades
+      unless_any: [thermal comfort]
+    - mirror arrays
+    - planetary sunshade
+
+  sea_ice_albedo_enhancement:
+    - artificial sea ice albedo enhancement
+    - hollow glass microsphere(s)
+    - hollow glass micro sphere(s)
+    - artificially increasing albedo
+    - phrase: albedo enhancement
+      also_needs_any: [sea ice, arctic ice, glass microspheres, glass micro spheres, climate restoration]
+    - phrase: arctic ice restoration
+      also_needs_any: [albedo]
+    - phrase: sea ice restoration
+      also_needs_any: [albedo]
+
+  general_albedo_mod:
+    - surface albedo modification
+    - phrase: surface albedo management
+      unless_any: [urban heat island, urban cooling, cool roofs, white roofs]
+    - phrase: albedo modification
+      unless_any: [urban heat island, urban cooling, cool roofs, white roofs]
+
+  srm_general:
+    - solar radiation management
+    - solar radiationmanagement
+    - solar radiation modification
+    - sunlight reflection methods
+    - radiative management
+    - solar climate intervention(s)
+    - solar climate engineering
+    - phrase: geoengineering
+      also_needs_any: [solar, geomip, g6solar, g1, g2]
+      unless_any: [geo-engineering innovations, rocket(s), nuclear winter, nuclear weapons]
+    - phrase: geo engineering
+      also_needs_any: [solar, geomip, g6solar, g1, g2]
+      unless_any: [geo-engineering innovations]
+
+  weather_modification:
+    - phrase: cloud seeding
+      unless_any: [natural cloud seeding, washout, cloudlab]
+    - phrase: weather modification
+      unless_any: [inadvertent, air pollution, weather modification international]
+    - typhoon intervention
+    - fog seeding
+    - weather control
+    - weather intervention(s)
+    - weather jiu jitsu
+    - control of extreme weather
+    - heavy rainfall control
+    - typhoon control
+    - typhoon weakening
+    - typhoon intensity reduction
+    - tropical cyclone modification
+    - tropical cyclone steering
+    - phrase: artificial cold pool
+      also_needs_any: [typhoon(s), tropical cyclone(s), hurricane(s)]
+    - phrase: aerosol intervention
+      also_needs_any: [typhoon(s), tropical cyclone(s), hurricane(s)]
+    - offshore curtain
+    - phrase: hygroscopic seeding
+      also_needs_any: [rain enhancement, precipitation enhancement, enhance precipitation, enhancing precipitation, rainfall enhancement]
+    - phrase: seeding powder
+      also_needs_any: [rain enhancement, precipitation enhancement, enhance precipitation, enhancing precipitation, rainfall enhancement]
+    - phrase: seedability
+      also_needs_any: [rain enhancement, precipitation enhancement, enhance precipitation, enhancing precipitation, rainfall enhancement]
+    - modification of fog
+    - phrase: artificial upwelling
+      also_needs_any: [hurricane(s), tropical cyclone(s), typhoon(s)]
+
+  glacier_modification:
+    - glacier intervention(s)
+    - glacier engineering
+    - artificial sill(s)
+    - glacial geoengineering
+    - phrase: thermosiphon(s)
+      also_needs_any: [glacier(s), ice sheet, antarctic]
+    - phrase: thermosyphon(s)
+      also_needs_any: [glacier(s), ice sheet, antarctic]
+    - glacier remediation
+    - seabed curtains
+    - seabed anchored curtain
+    - ice sheet conservation
+    - basal anchoring
+    - bedrock lifting
+    - induced rafting
+    - subglacial water extraction
+    - engineered removal of water
+
+  other_sea_ice_modification:
+    - phrase: sea ice thickening
+      also_needs_any: [artificial, artificially, pumping, intervention(s), snow flooding, surface thickening]
+    - arctic ice management
+    - phrase: artificial flooding
+      also_needs_any: [sea ice]
+    - artificially thickening
+    - phrase: arctic ice restoration
+      unless_any: [albedo]
+    - phrase: sea ice restoration
+      unless_any: [albedo]
+
+  methane_removal:
+    - phrase: atmospheric methane removal
+      also_needs_any: [technology, technologies, approach(es), intervention(s), catalyst, catalytic, photocatalyst, photocatalytic, reactor(s), iron chloride, iron salt, deployment]
+    - atmospheric oxidation enhancement
+    - phrase: iron salt aerosols
+      also_needs_any: [methane removal, oxidation enhancement, intervention(s)]
+    - phrase: enhanced methane oxidation
+      also_needs_any: [climate solution(s), intervention(s), methane removal]
+
+  erw:
+    - phrase: enhancing weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, negative emission(s), carbon removal]
+      unless_any: [coastal enhanced weathering]
+    - phrase: accelerated mineral weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, negative emission(s), carbon removal]
+      unless_any: [coastal enhanced weathering]
+    - phrase: accelerated weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, negative emission(s), carbon removal]
+      unless_any: [coastal enhanced weathering]
+    - phrase: enhanced rock weathering
+      unless_any: [coastal enhanced weathering, forefield(s), chronosequence]
+    - phrase: erw
+      also_needs_any: [weathering, rock(s), basalt, carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s)]
+      unless_any: [coastal enhanced weathering, mars, martian, aptian, miocene, cenozoic, pleistocene, pliocene, oligocene, eocene, paleocene, cretaceous, jurassic, triassic, permian, mesozoic, paleozoic, phanerozoic, oceanic anoxic event]
+    - phrase: enhanced weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv, amendment(s), sequester, sequestering, mitigation, feedstock(s), co2 uptake]
+      unless_any: [coastal enhanced weathering, mars, martian, aptian, miocene, cenozoic, pleistocene, pliocene, oligocene, eocene, paleocene, cretaceous, jurassic, triassic, permian, mesozoic, paleozoic, phanerozoic, oceanic anoxic event]
+    - phrase: enhanced silicate weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv, amendment(s), sequester, sequestering, mitigation, feedstock(s), co2 uptake]
+      unless_any: [coastal enhanced weathering, mars, martian, aptian, miocene, cenozoic, pleistocene, pliocene, oligocene, eocene, paleocene, cretaceous, jurassic, triassic, permian, mesozoic, paleozoic, phanerozoic, oceanic anoxic event]
+    - phrase: enhanced mineral weathering
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv, amendment(s), sequester, sequestering, mitigation, feedstock(s), co2 uptake]
+      unless_any: [coastal enhanced weathering, mars, martian, aptian, miocene, cenozoic, pleistocene, pliocene, oligocene, eocene, paleocene, cretaceous, jurassic, triassic, permian, mesozoic, paleozoic, phanerozoic, oceanic anoxic event]
+    - phrase: olivine weathering
+      also_needs_any: [co2 sequestration, carbon sequestration, carbon dioxide removal, co2 removal, cdr, negative emissions, sequester co2, co2 capture, climate mitigation]
+      unless_any: [coastal enhanced weathering, mars, martian, miocene, cenozoic, pleistocene, pliocene, eocene, paleozoic, mesozoic, cretaceous, phanerozoic, ophiolite, serpentinization, mantle]
+
+  oif: 
+    - phrase: iron addition
+      also_needs_any: [mcdr, marine cdr, marine carbon dioxide removal, ocean carbon dioxide removal, ocean-based carbon dioxide removal, marine co2 removal, ocean-based cdr]
+    - phrase: iron fertilization
+      also_needs_any: [ocean]
+      unless_any: [glacial(s), interglacial, deglacial, deglaciation, pleistocene, pliocene, Eocene, cretaceous, volcanic ash, past atmospheric co2]
+
+  oae:
+    - ocean alkalinity enhancement(s)
+    - ocean-based alkalinity enhancement
+    - artificial ocean alkalinization
+    - ocean liming
+    - river alkalinity enhancement
+    - phrase: oae
+      also_needs_any: [alkalinity]
+    - coastal enhanced weathering
+
+  macronutrient_fertilization:
+    - macronutrient fertilization
+    - macronutrient fertilisation
+
+  macroalgae:
+    - phrase: macroalgae
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, mcdr]
+    - phrase: sargassum
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, mcdr, carbon sequestration]
+    - seaweed cultivation
+    - phrase: macroalgal farming
+      also_needs_any: [carbon sequestration, carbon dioxide removal, co2 removal, cdr, climate solutions]
+    - phrase: seaweed farming
+      also_needs_any: [carbon sequestration, carbon dioxide removal, co2 removal, cdr, climate solutions]
+
+  doc:
+    - direct ocean removal
+    - direct ocean capture
+    - electrochemical CO2 removal
+    - indirect ocean capture
+
+  biomass_sinking:
+    - phrase: biomass storage
+      also_needs_any: [marine, ocean, anoxic]
+    - biomass sinking
+    - sinking marine biomass
+
+  artificial_upwelling:
+    - phrase: artificial upwelling
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv]
+    - phrase: enhanced upwelling
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv]
+
+  mcdr_general:
+    - marine carbon dioxide removal
+    - marine co2 removal
+    - marine cdr
+    - marine-based carbon dioxide removal
+    - ocean-based co2 removal
+    - ocean carbon dioxide removal
+    - ocean-based carbon dioxide removal
+
+  bicrs:
+    - bioenergy with carbon capture and storage
+    - bioenergy with carbon capture
+    - biomass energy with carbon capture
+    - bioenergy with carbon removal and storage
+    - bioccs
+    - bioenergy with carbon capture and sequestration
+    - beccs
+    - biomass carbon removal and storage
+    - biomass with carbon removal and sequestration
+    - bicrs
+
+  biochar:
+    - phrase: biochar
+      also_needs_any: [carbon sequestration, sequestration, sequester, sequesters, sequestered, sequestering, carbon negative, carbon neutral, carbon storage, carbon sink, stable carbon, climate mitigation, climate change mitigation, cdr, carbon removal, carbon dioxide removal, co2 removal, negative emission(s), net zero, carbon credit(s), carbon market(s), carbon offset(s), durable, durability, permanence]
+      unless_any: [contaminated, remediation, contaminants, antibiotic(s), pharmaceuticals, managed aquifer recharge, complex conductivity, sorbed, filtration, stormwater, water treatment, bioremediation, harvested wood products]
+
+  dac:
+    - direct air capture
+    - direct air carbon capture
+    - phrase: daccs
+      also_needs_any: [co2, carbon dioxide, carbon capture, carbon removal, cdr, negative emission(s)]
+    - phrase: air capture
+      also_needs_any: [co2, carbon dioxide]
+    - direct air co2 capture
+    - direct air co2 mineralization
+    - phrase: mineral looping
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, negative emission(s), direct air capture, from the atmosphere, atmospheric co2]
+    - phrase: dacc
+      also_needs_any: [carbon dioxide removal, co2 removal, cdr, carbon removal, negative emission(s), carbon capture, co2 capture, carbon sequestration, co2 sequestration, climate solution, mrv]
+
+  cdr_other:
+    - mining cdr
+    - phrase: carbon mineralization
+      also_needs_any: [atmospheric co2, atmospheric carbon dioxide, from the atmosphere, from air, ambient air, mine tailings, mine waste, carbon dioxide removal, co2 removal, cdr, negative emission(s)]
+      unless_any: [soil organic, soil carbon, soil microbial, soil microorganisms, organic matter, litter, decomposition, mars, martian]
+    - phrase: co2 mineralization
+      also_needs_any: [atmospheric co2, atmospheric carbon dioxide, from the atmosphere, from air, ambient air, mine tailings, mine waste, carbon dioxide removal, co2 removal, cdr, negative emission(s)]
+      unless_any: [soil organic, soil carbon, soil microbial, soil microorganisms, organic matter, litter, decomposition, mars, martian]
+    - phrase: mineral carbonation
+      also_needs_any: [atmospheric co2, atmospheric carbon dioxide, from the atmosphere, from air, ambient air, mine tailings, mine waste, carbon dioxide removal, co2 removal, cdr, negative emission(s)]
+      unless_any: [soil organic, soil carbon, soil microbial, soil microorganisms, organic matter, litter, decomposition, mars, martian]
+    - phrase: carbon dioxide mineralization
+      also_needs_any: [atmospheric co2, atmospheric carbon dioxide, from the atmosphere, from air, ambient air, mine tailings, mine waste, carbon dioxide removal, co2 removal, cdr, negative emission(s)]
+      unless_any: [soil organic, soil carbon, soil microbial, soil microorganisms, organic matter, litter, decomposition, mars, martian]
+    - biomass burial
+
+  general_cdr_all:
+    - carbon dioxide removal(s)
+    - carbon dioxide (co2) removal
+    - phrase: co2 removal(s)
+      unless_any: [hadean, paleoproterozoic, exoplanet(s), magma ocean, orogeny, orogenesis, icehouse, snowball earth, precambrian, paleozoic, organic carbon removal, black carbon removal, solar-induced, gpp, by the biosphere, urban trees, urbanization]
+    - phrase: carbon removal
+      also_needs_any: [cdr, carbon dioxide removal, co2 removal, negative emission(s), net zero, technology, technologies, deployment, durable, durability, permanence, permanent, mrv, verification, credit(s), crediting, market(s), purchase(s), prize, engineered, novel, proposed carbon removal, carbon removal approach(es), marine carbon removal, decreasing co2, biochar, enhanced weathering, rock weathering, beccs, bioenergy with carbon capture, direct air capture, dac, ocean alkalinity, alkalinity enhancement, mineralization, carbonation, kelp, seaweed, macroalgae, mcdr, biomass burial, wood vault, wood vaulting, electrochemical]
+      unless_any: [hadean, paleoproterozoic, exoplanet(s), magma ocean, orogeny, orogenesis, icehouse, snowball earth, precambrian, paleozoic, organic carbon removal, black carbon removal, solar-induced, gpp, by the biosphere, urban trees, urbanization]
+    - phrase: carbon removals
+      also_needs_any: [cdr, carbon dioxide removal, co2 removal, negative emission(s), net zero, technology, technologies, deployment, durable, durability, permanence, permanent, mrv, verification, credit(s), crediting, market(s), purchase(s), prize, engineered, novel, proposed carbon removal, carbon removal approach(es), marine carbon removal, decreasing co2, biochar, enhanced weathering, rock weathering, beccs, bioenergy with carbon capture, direct air capture, dac, ocean alkalinity, alkalinity enhancement, mineralization, carbonation, kelp, seaweed, macroalgae, mcdr, biomass burial, wood vault, wood vaulting, electrochemical]
+      unless_any: [hadean, paleoproterozoic, exoplanet(s), magma ocean, orogeny, orogenesis, icehouse, snowball earth, precambrian, paleozoic, organic carbon removal, black carbon removal, solar-induced, gpp, by the biosphere, urban trees, urbanization, emissions and removals]
+    - phrase: negative emissions
+      unless_any: [flare(s), lightning, aurora, auroral, negative n2o]
+    - phrase: negative emission
+      also_needs_any: [carbon dioxide, co2]
+    - negative emission technology
+    - negative emission technologies
+    - negative emission solution(s)
+    - negative co2 emission(s)
+    - simulated cdr
+    - cdr projects
+    - phrase: cdr
+      also_needs_any: [remove co2, removal of co2, removing co2, carbon dioxide removal, co2 removal, carbon removal, negative emission(s)]
+    - atmospheric restoration
+    - restoring pre-industrial co2
+    - land-based cdr
+
+  climate_engineering_general:
+    - phrase: climate intervention(s)
+      unless_any: [urban heat island, urban cooling, cool roofs, white roofs, workplace climate]
+    - phrase: geoengineering
+      unless_any: [seismic, landslide(s), hydraulic fracturing, borehole(s), geomechanics, geotechnical, caprock, cap rocks, rock mechanics, seismological, geothermal, radioactive waste, nuclear waste storage, paleomagnetic, magnetostratigraphy, geo-engineering innovations, urban heat island, urban cooling, cool roofs, white roofs, stratospheric, sulfate, so2, stratosphere, sulfur, g6sulfur, g3, g4, g6-1.5k-sai, GLENS, ARISE, HiLLA, solar, geomip, g6solar, g1, g2]
+    - phrase: geo engineering
+      unless_any: [seismic, landslide(s), hydraulic fracturing, borehole(s), geomechanics, geotechnical, caprock, cap rocks, rock mechanics, seismological, geothermal, radioactive waste, nuclear waste storage, paleomagnetic, magnetostratigraphy, geo-engineering innovations, urban heat island, urban cooling, cool roofs, white roofs, stratospheric, sulfate, so2, stratosphere, sulfur, g6sulfur, g3, g4, g6-1.5k-sai, GLENS, ARISE, HiLLA, solar, geomip, g6solar, g1, g2]
+    - climate restoration
+    - climate engineering
+    - climate systems engineering
+    - biogeoengineering
+
+
+query_nesting:
+
+  other_srm:
+    - sunshades
+    - sea_ice_albedo_enhancement
+    - general_albedo_mod
+
+  mcdr_other:
+    - macronutrient_fertilization
+    - macroalgae
+    - doc
+    - biomass_sinking
+    - artificial_upwelling
+
+  land_cdr:
+    - bicrs
+    - biochar
+
+  mcdr:
+    - mcdr_general
+    - oif
+    - oae
+    - mcdr_other
+
+  all_srm:
+    - srm_general
+    - sai
+    - mcb
+    - other_cloud_mods
+    - other_srm
+
+  all_cdr:
+    - general_cdr_all
+    - erw
+    - dac
+    - land_cdr
+    - mcdr
+    - cdr_other
+
+  cryosphere_modification:
+    - sea_ice_albedo_enhancement
+    - other_sea_ice_modification
+    - glacier_modification
+
+  all_climate_engineering:
+    - climate_engineering_general
+    - all_srm
+    - all_cdr
+    - weather_modification
+    - cryosphere_modification
+    - methane_removal
