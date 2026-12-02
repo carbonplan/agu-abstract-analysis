@@ -16,8 +16,6 @@ query group:
 - Any other columns (reason, date, ...) are notes for people; nothing reads them.
 """
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import pandas as pd
@@ -40,7 +38,9 @@ def load_overrides(
     # Everything read as text, so an abstract_id like "0123" or a title like "1.5 degrees"
     # stays exactly as written; empty cells become "". "utf-8-sig" also reads Excel's "CSV
     # UTF-8", which starts the file with an invisible byte-order mark.
-    overrides = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    overrides = pd.read_csv(
+        path, dtype=str, keep_default_na=False, encoding="utf-8-sig"
+    )
 
     # 1. The required columns are there.
     missing = [c for c in REQUIRED_COLUMNS if c not in overrides.columns]
@@ -52,11 +52,15 @@ def load_overrides(
         overrides[col] = overrides[col].str.strip()
         empty_rows = overrides.index[overrides[col] == ""]
         if len(empty_rows):
-            raise ValueError(f"{path}: empty {col!r} in row(s) {_file_rows(empty_rows)}")
+            raise ValueError(
+                f"{path}: empty {col!r} in row(s) {_file_rows(empty_rows)}"
+            )
 
     bad_years = overrides.index[~overrides["year"].str.fullmatch(r"\d{4}")]
     if len(bad_years):
-        raise ValueError(f"{path}: year must be 4 digits, row(s) {_file_rows(bad_years)}")
+        raise ValueError(
+            f"{path}: year must be 4 digits, row(s) {_file_rows(bad_years)}"
+        )
     overrides["year"] = overrides["year"].astype(int)
 
     flag_text = overrides["flag"].str.lower()

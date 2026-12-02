@@ -1,31 +1,29 @@
-"""Flags reinterpreted for the web version of the data.
+"""Flags simplified for the explorer tool.
 
-The general group of a composite (e.g. `srm_general` for solar geoengineering) overlaps with
-its specific groups (e.g. `sai`): an abstract about SAI often also says "solar
-geoengineering". For the web, the general group is replaced by a flag that is true only when
-none of the specific groups is, so an abstract is counted as "general" only if it isn't
+When looking at CDR and SRM specifically, we flagged both general search terms (e.g. queries under `srm_general`)
+and search terms for specific approaches within the broader category (e.g. `sai`, `mcb`). This means that there is a lot of overlap between
+the general flags and the flags for specific approaches. Most abstracts about SAI also mention SRM. Instead of flagging pretty much all SAI abstracts as both `sai` and `srm_general`,
+we edit the general group so that it is true only when
+none of the specific groups are flagged. In other words, an abstract is counted as "general" only if it isn't
 counted anywhere more specific. The specific groups themselves can still overlap each other
-(e.g. an abstract can be both `sai` and `other_srm`). Climate engineering has no such flag:
-general climate-engineering wording isn't a web flag at all (see process_for_web.py). SRM
-keeps `other_srm` as its own, specific column, separate from general SRM:
+(e.g. an abstract can be both `sai` and `mcb`).
+
+SRM keeps the `other` as its own, specific column, separate from the general category:
 
     match_general_srm = srm_general AND NOT (sai OR mcb OR other_cloud_mods OR other_srm)
 
-Marine CDR is the exception, where the "other" group always counts:
+We treat marine CDR a little differently, since it is already nested under the SRM category. To simplify visualiztions,
+we group the general marine CDR with the "other" marine CDR group:
 
     match_other_or_general_mcdr = (mcdr_general AND NOT (oif OR oae OR mcdr_other))
                                   OR mcdr_other
 
-(equivalently `(mcdr_general AND NOT (oif OR oae)) OR mcdr_other`), so an abstract can be
-under both the new flag and a specific group (e.g. oae + other marine CDR method). Then,
-after the marine CDR step:
+Then, after the marine CDR step:
 
     match_general_cdr = general_cdr_all
         AND NOT (erw OR oif OR oae OR other_or_general_mcdr OR dac OR bicrs OR biochar
                  OR cdr_other)
 """
-
-from __future__ import annotations
 
 import pandas as pd
 
@@ -115,7 +113,9 @@ def add_other_or_general_flag(
     result = df.copy()
     replaced_cols = other_or_general_cols + always_cols
     position = min(result.columns.get_loc(col) for col in replaced_cols)
-    result.insert(position, new_col, (any_other_or_general & ~any_specific) | any_always)
+    result.insert(
+        position, new_col, (any_other_or_general & ~any_specific) | any_always
+    )
 
     # 4. Drop the groups the new flag replaces.
     return result.drop(columns=replaced_cols)

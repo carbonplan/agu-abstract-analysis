@@ -175,7 +175,9 @@ def test_reads_excel_csv_utf8_with_byte_order_mark_and_non_ascii_title(
 ):
     output_dir = tmp_path / "output"
     write_flagged(output_dir, make_abstract_record)
-    flagged_path = output_dir / "flagged" / "abstracts_all_years_filtered_flagged.parquet"
+    flagged_path = (
+        output_dir / "flagged" / "abstracts_all_years_filtered_flagged.parquet"
+    )
     df = pd.read_parquet(flagged_path)
     df.loc[df["abstract_id"] == "2", "title"] = "CO₂ uptake – on Mars"
     df.to_parquet(flagged_path, index=False)

@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import argparse
 import logging
 import shutil
@@ -70,9 +68,7 @@ def flag_compiled(output_dir: Path, config_path: Path) -> Path:
         for col in flagged.columns
         if col.startswith("match_")
     }
-    logger.info(
-        "%d rows -> %s | matches: %s", len(flagged), out_path, match_counts
-    )
+    logger.info("%d rows -> %s | matches: %s", len(flagged), out_path, match_counts)
     return out_path
 
 

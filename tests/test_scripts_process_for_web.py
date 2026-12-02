@@ -23,15 +23,36 @@ CROSSWALK_ROWS = [
     f"SY,SY,{SY_TITLE}",
 ]
 SRM_GROUPS = ["sai", "mcb", "other_cloud_mods", "other_srm", "srm_general"]
-CE_SPECIFIC = ["all_srm", "all_cdr", "weather_modification", "cryosphere_modification",
-               "methane_removal"]
+CE_SPECIFIC = [
+    "all_srm",
+    "all_cdr",
+    "weather_modification",
+    "cryosphere_modification",
+    "methane_removal",
+]
 CE_GROUPS = ["climate_engineering_general"] + CE_SPECIFIC[1:]
 MCDR_GROUPS = ["oif", "oae", "mcdr_other", "mcdr_general"]
-CDR_NON_MARINE_GROUPS = ["erw", "dac", "bicrs", "biochar", "cdr_other", "general_cdr_all"]
+CDR_NON_MARINE_GROUPS = [
+    "erw",
+    "dac",
+    "bicrs",
+    "biochar",
+    "cdr_other",
+    "general_cdr_all",
+]
 # Groups other_srm and mcdr_other are made of; the web step drops them (left False here).
-SUBGROUPS = ["sunshades", "sea_ice_albedo_enhancement", "general_albedo_mod",
-             "macronutrient_fertilization", "macroalgae", "doc", "biomass_sinking",
-             "artificial_upwelling", "other_sea_ice_modification", "glacier_modification"]
+SUBGROUPS = [
+    "sunshades",
+    "sea_ice_albedo_enhancement",
+    "general_albedo_mod",
+    "macronutrient_fertilization",
+    "macroalgae",
+    "doc",
+    "biomass_sinking",
+    "artificial_upwelling",
+    "other_sea_ice_modification",
+    "glacier_modification",
+]
 NO_MCDR_FLAGS = {
     f"match_{group}": False
     for group in MCDR_GROUPS + ["mcdr", "land_cdr"] + CDR_NON_MARINE_GROUPS + SUBGROUPS
@@ -81,8 +102,22 @@ def test_sections_are_simplified_and_originals_kept(tmp_path, make_abstract_reco
 
     assert out_path == processed_for_web_path(output_dir)
     result = pd.read_parquet(out_path).set_index("abstract_id")
-    assert list(result["program_code_original"]) == ["A", "GC", "EP", "TOWNHALL", "PA", "SY"]
-    assert list(result["program_code_category"]) == ["A", "GC", "OTHER", "OTHER", "SY", "SY"]
+    assert list(result["program_code_original"]) == [
+        "A",
+        "GC",
+        "EP",
+        "TOWNHALL",
+        "PA",
+        "SY",
+    ]
+    assert list(result["program_code_category"]) == [
+        "A",
+        "GC",
+        "OTHER",
+        "OTHER",
+        "SY",
+        "SY",
+    ]
     # program_code (= the category), has_abstract_text and abstract_text are dropped for the web
     assert "program_code" not in result.columns
     assert "has_abstract_text" not in result.columns
@@ -130,10 +165,22 @@ def test_code_missing_from_crosswalk_raises_and_writes_nothing(
     [
         ("SECTION_ORIGINAL,SECTION_CATEGORY\n", ["A,A"], "missing column"),
         (HEADER, ["A,A,", "GC,,"], r"empty 'program_code_category' in row\(s\) \[3\]"),
-        (HEADER, ["A,A,", ",OTHER,"], r"empty 'program_code_original' in row\(s\) \[3\]"),
+        (
+            HEADER,
+            ["A,A,", ",OTHER,"],
+            r"empty 'program_code_original' in row\(s\) \[3\]",
+        ),
         (HEADER, ["A,A,", "GC,GC,", "A,OTHER,"], r"more than once, row\(s\) \[2, 4\]"),
-        (HEADER, ["PA,SY,Old", "SY,SY,New"], r"different program_title_category.*\['SY'\]"),
-        (HEADER, ["PA,SY,", "SY,SY,New"], r"different program_title_category.*\['SY'\]"),
+        (
+            HEADER,
+            ["PA,SY,Old", "SY,SY,New"],
+            r"different program_title_category.*\['SY'\]",
+        ),
+        (
+            HEADER,
+            ["PA,SY,", "SY,SY,New"],
+            r"different program_title_category.*\['SY'\]",
+        ),
     ],
 )
 def test_bad_crosswalk_raises(tmp_path, header, rows, message):
@@ -141,10 +188,14 @@ def test_bad_crosswalk_raises(tmp_path, header, rows, message):
         load_crosswalk(write_crosswalk(tmp_path, rows=rows, header=header))
 
 
-def test_crosswalk_without_title_column_keeps_every_title(tmp_path, make_abstract_record):
+def test_crosswalk_without_title_column_keeps_every_title(
+    tmp_path, make_abstract_record
+):
     output_dir = tmp_path / "output"
     write_overridden(
-        output_dir, make_abstract_record, [("A", "Atmospheric Sciences"), ("EP", "Earth")]
+        output_dir,
+        make_abstract_record,
+        [("A", "Atmospheric Sciences"), ("EP", "Earth")],
     )
     crosswalk_path = write_crosswalk(
         tmp_path,
@@ -162,7 +213,9 @@ def test_reads_excel_csv_utf8_with_byte_order_mark(tmp_path, make_abstract_recor
     output_dir = tmp_path / "output"
     write_overridden(output_dir, make_abstract_record)
 
-    out_path = process_for_web(output_dir, write_crosswalk(tmp_path, encoding="utf-8-sig"))
+    out_path = process_for_web(
+        output_dir, write_crosswalk(tmp_path, encoding="utf-8-sig")
+    )
 
     assert "program_code_original" in pd.read_parquet(out_path).columns
 
@@ -203,7 +256,9 @@ def ce_row(abstract_id, *groups):
     row.update({f"match_{group}": group in groups for group in CE_GROUPS})
     row["match_all_climate_engineering"] = bool(groups)
     row = row | NO_MCDR_FLAGS
-    row["match_general_cdr_all"] = "all_cdr" in groups  # so all_cdr has a group behind it
+    row["match_general_cdr_all"] = (
+        "all_cdr" in groups
+    )  # so all_cdr has a group behind it
     return row
 
 
@@ -222,7 +277,10 @@ def cdr_row(abstract_id, *groups):
     mcdr and all_cdr as their ORs."""
     row = ce_row(abstract_id, *(["all_cdr"] if groups else []))
     row.update(
-        {f"match_{group}": group in groups for group in MCDR_GROUPS + CDR_NON_MARINE_GROUPS}
+        {
+            f"match_{group}": group in groups
+            for group in MCDR_GROUPS + CDR_NON_MARINE_GROUPS
+        }
     )
     row["match_mcdr"] = any(group in MCDR_GROUPS for group in groups)
     row["match_land_cdr"] = any(group in ["bicrs", "biochar"] for group in groups)
@@ -314,7 +372,11 @@ def test_no_web_flag_for_general_climate_engineering(tmp_path, make_abstract_rec
     rows = [
         ce_row("general only", "climate_engineering_general"),
         ce_row("general + srm", "climate_engineering_general", "all_srm"),
-        ce_row("general + cryosphere", "climate_engineering_general", "cryosphere_modification"),
+        ce_row(
+            "general + cryosphere",
+            "climate_engineering_general",
+            "cryosphere_modification",
+        ),
         ce_row("cdr only", "all_cdr"),
         ce_row("none"),
     ]
@@ -415,8 +477,16 @@ def test_general_cdr_only_when_no_specific_cdr_flag(tmp_path, make_abstract_reco
     assert "match_all_cdr" in result.columns
     # every CDR abstract is under general_cdr or a specific CDR flag
     specific = result[
-        ["match_erw", "match_oif", "match_oae", "match_other_or_general_mcdr", "match_dac",
-         "match_bicrs", "match_biochar", "match_cdr_other"]
+        [
+            "match_erw",
+            "match_oif",
+            "match_oae",
+            "match_other_or_general_mcdr",
+            "match_dac",
+            "match_bicrs",
+            "match_biochar",
+            "match_cdr_other",
+        ]
     ].any(axis=1)
     assert (specific | result["match_general_cdr"]).equals(result["match_all_cdr"])
     assert not (specific & result["match_general_cdr"]).any()

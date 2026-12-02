@@ -121,7 +121,9 @@ def test_words_may_be_separated_by_spaces_hyphens_or_newlines():
 
 
 def test_phrase_with_punctuation():
-    assert phrase_matches("carbon dioxide (CO2) removal", "carbon dioxide (co2) removal")
+    assert phrase_matches(
+        "carbon dioxide (CO2) removal", "carbon dioxide (co2) removal"
+    )
 
 
 # --- every kind of dash counts as a hyphen
@@ -179,8 +181,12 @@ def test_optional_ending_is_only_that_ending():
 
 
 def test_optional_ending_on_a_middle_word():
-    assert phrase_matches("negative emissions technology", "negative emission(s) technology")
-    assert phrase_matches("negative emission technology", "negative emission(s) technology")
+    assert phrase_matches(
+        "negative emissions technology", "negative emission(s) technology"
+    )
+    assert phrase_matches(
+        "negative emission technology", "negative emission(s) technology"
+    )
 
 
 def test_optional_ending_with_hyphenated_text():
@@ -188,4 +194,6 @@ def test_optional_ending_with_hyphenated_text():
 
 
 def test_literal_parentheses_still_work():
-    assert phrase_matches("carbon dioxide (CO2) removal", "carbon dioxide (co2) removal")
+    assert phrase_matches(
+        "carbon dioxide (CO2) removal", "carbon dioxide (co2) removal"
+    )

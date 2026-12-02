@@ -66,4 +66,6 @@ def test_filter_compiled_raises_if_result_would_be_empty(
     with pytest.raises(ValueError, match="0 rows"):
         filter_compiled(output_dir)
 
-    assert not (output_dir / "filtered" / "abstracts_all_years_filtered.parquet").exists()
+    assert not (
+        output_dir / "filtered" / "abstracts_all_years_filtered.parquet"
+    ).exists()
