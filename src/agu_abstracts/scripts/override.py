@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import argparse
 import logging
 import shutil
@@ -65,7 +63,9 @@ def override_flagged(output_dir: Path, overrides_path: Path) -> Path:
     # 4. Write the new file, a copy of the overrides file, and the report, via temp files +
     #    atomic renames so a crash mid-write can't leave a good file half-written.
     out_path = overridden_path(output_dir)
-    assert out_path != in_path, "overridden output path must never equal the source path"
+    assert out_path != in_path, (
+        "overridden output path must never equal the source path"
+    )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = out_path.with_suffix(".parquet.tmp")
     result.to_parquet(tmp_path, index=False)

@@ -25,8 +25,6 @@ after the marine CDR step:
                  OR cdr_other)
 """
 
-from __future__ import annotations
-
 import pandas as pd
 
 # Solar geoengineering (SRM): the groups of `all_srm` in configs/config_queries.yaml.
@@ -115,7 +113,9 @@ def add_other_or_general_flag(
     result = df.copy()
     replaced_cols = other_or_general_cols + always_cols
     position = min(result.columns.get_loc(col) for col in replaced_cols)
-    result.insert(position, new_col, (any_other_or_general & ~any_specific) | any_always)
+    result.insert(
+        position, new_col, (any_other_or_general & ~any_specific) | any_always
+    )
 
     # 4. Drop the groups the new flag replaces.
     return result.drop(columns=replaced_cols)

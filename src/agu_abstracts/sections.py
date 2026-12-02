@@ -16,8 +16,6 @@ The crosswalk is a CSV (e.g. configs/section_crosswalk.csv), one row per section
   blank), so a category always has one title.
 """
 
-from __future__ import annotations
-
 from pathlib import Path
 
 import pandas as pd
@@ -30,7 +28,9 @@ def load_crosswalk(path: str | Path) -> pd.DataFrame:
     in the wrong category."""
     # Everything read as text, empty cells as "" (so a code like "NA" stays "NA"); "utf-8-sig"
     # also reads Excel's "CSV UTF-8", which starts the file with an invisible byte-order mark.
-    crosswalk = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    crosswalk = pd.read_csv(
+        path, dtype=str, keep_default_na=False, encoding="utf-8-sig"
+    )
 
     # 1. The required columns are there.
     missing = [c for c in REQUIRED_COLUMNS if c not in crosswalk.columns]
@@ -42,7 +42,9 @@ def load_crosswalk(path: str | Path) -> pd.DataFrame:
         crosswalk[col] = crosswalk[col].str.strip()
         empty_rows = crosswalk.index[crosswalk[col] == ""]
         if len(empty_rows):
-            raise ValueError(f"{path}: empty {col!r} in row(s) {_file_rows(empty_rows)}")
+            raise ValueError(
+                f"{path}: empty {col!r} in row(s) {_file_rows(empty_rows)}"
+            )
 
     # 3. No code is listed twice.
     duplicated = crosswalk.duplicated("program_code_original", keep=False)
@@ -55,7 +57,9 @@ def load_crosswalk(path: str | Path) -> pd.DataFrame:
     # 4. The optional title column: every code in a category gives the same title.
     if "program_title_category" not in crosswalk.columns:
         crosswalk["program_title_category"] = ""
-    crosswalk["program_title_category"] = crosswalk["program_title_category"].str.strip()
+    crosswalk["program_title_category"] = crosswalk[
+        "program_title_category"
+    ].str.strip()
     titles_per_category = crosswalk.groupby("program_code_category")[
         "program_title_category"
     ].nunique()

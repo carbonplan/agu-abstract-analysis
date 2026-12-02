@@ -9,8 +9,6 @@ AGU Fall Meeting online program, are the starting point. Only scripts/compile.py
 them.
 """
 
-from __future__ import annotations
-
 from pathlib import Path
 
 
@@ -58,7 +56,9 @@ def overridden_path(output_dir: Path) -> Path:
     """Written by scripts/override.py (the flagged file with the manual overrides applied),
     read by scripts/process_for_web.py, scripts/subset.py and scripts/export.py."""
     return (
-        output_dir / "overridden" / "abstracts_all_years_filtered_flagged_overridden.parquet"
+        output_dir
+        / "overridden"
+        / "abstracts_all_years_filtered_flagged_overridden.parquet"
     )
 
 
@@ -78,9 +78,7 @@ def processed_for_web_path(output_dir: Path) -> Path:
     """Written by scripts/process_for_web.py (the overridden file prepared for the web:
     simplified sections, web flags, and unneeded columns dropped), read by scripts/export.py."""
     return (
-        output_dir
-        / "processed_for_web"
-        / "agu_climate_engineering_abstracts.parquet"
+        output_dir / "processed_for_web" / "agu_climate_engineering_abstracts.parquet"
     )
 
 

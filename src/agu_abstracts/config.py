@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -92,7 +90,9 @@ def _validate_queries(raw: dict) -> None:
                 "and underscores, starting with a letter"
             )
         if not entries or not isinstance(entries, list):
-            raise ValueError(f"Query group {name!r} must be a list of at least one phrase")
+            raise ValueError(
+                f"Query group {name!r} must be a list of at least one phrase"
+            )
         for entry in entries:
             _validate_query_entry(name, entry)
 
@@ -170,7 +170,9 @@ def _validate_query_entry(group: str, entry) -> None:
 
     # A phrase with no letters or digits (e.g. "-") would match almost any text.
     phrases = (
-        [entry["phrase"]] + entry.get("also_needs_any", []) + entry.get("unless_any", [])
+        [entry["phrase"]]
+        + entry.get("also_needs_any", [])
+        + entry.get("unless_any", [])
     )
     for phrase in phrases:
         if not re.search(r"[a-z0-9]", phrase.lower()):

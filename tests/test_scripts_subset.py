@@ -22,20 +22,18 @@ def test_subset_to_flagged_keeps_only_rows_with_any_match_column_true(
     write_compiled_flagged(
         output_dir,
         [
-            make_abstract_record(
-                abstract_id="1", match_sai=True, match_all_srm=True
-            ),
+            make_abstract_record(abstract_id="1", match_sai=True, match_all_srm=True),
             make_abstract_record(abstract_id="2", match_dac=True, match_all_cdr=True),
             make_abstract_record(
                 abstract_id="3"
             ),  # no match_ columns at all -- treated as no match
-            make_abstract_record(
-                abstract_id="4", match_sai=False, match_all_srm=False
-            ),
+            make_abstract_record(abstract_id="4", match_sai=False, match_all_srm=False),
         ],
     )
     original_bytes = (
-        output_dir / "overridden" / "abstracts_all_years_filtered_flagged_overridden.parquet"
+        output_dir
+        / "overridden"
+        / "abstracts_all_years_filtered_flagged_overridden.parquet"
     ).read_bytes()
 
     out_path = subset_to_flagged(output_dir)
@@ -51,7 +49,9 @@ def test_subset_to_flagged_keeps_only_rows_with_any_match_column_true(
     assert sorted(subset["abstract_id"]) == ["1", "2"]
     # original file is untouched
     assert (
-        output_dir / "overridden" / "abstracts_all_years_filtered_flagged_overridden.parquet"
+        output_dir
+        / "overridden"
+        / "abstracts_all_years_filtered_flagged_overridden.parquet"
     ).read_bytes() == original_bytes
 
 

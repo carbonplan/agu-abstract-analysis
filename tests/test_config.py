@@ -55,7 +55,10 @@ def test_query_nesting_invalid_composite_name_raises(tmp_path):
 
 
 def test_query_nesting_name_colliding_with_group_raises(tmp_path):
-    bad = {**VALID_QUERIES, "query_nesting": {"solar_geo": ["enhanced_rock_weathering"]}}
+    bad = {
+        **VALID_QUERIES,
+        "query_nesting": {"solar_geo": ["enhanced_rock_weathering"]},
+    }
     p = write_yaml(tmp_path, bad, "config_queries.yaml")
     with pytest.raises(ValueError, match="collides"):
         load_query_config(p)
@@ -175,7 +178,10 @@ def test_rule_with_conditions_parsed(tmp_path):
         ("climate intervention (s)", "malformed optional ending"),
         ("technolog(ies)", "malformed optional ending"),
         ({"phrase": "x", "unless_any": ["boreholes(s"]}, "malformed optional ending"),
-        ({"phrase": "x", "also_needs_any": ["co2(g) removal"]}, "malformed optional ending"),
+        (
+            {"phrase": "x", "also_needs_any": ["co2(g) removal"]},
+            "malformed optional ending",
+        ),
     ],
 )
 def test_invalid_rule_raises(tmp_path, bad_entry, message):
@@ -187,7 +193,15 @@ def test_invalid_rule_raises(tmp_path, bad_entry, message):
 def test_optional_ending_and_literal_parentheses_are_accepted(tmp_path):
     p = write_yaml(
         tmp_path,
-        {"queries": {"cdr": ["co2 removal(s)", "carbon dioxide (co2) removal", "approach(es)"]}},
+        {
+            "queries": {
+                "cdr": [
+                    "co2 removal(s)",
+                    "carbon dioxide (co2) removal",
+                    "approach(es)",
+                ]
+            }
+        },
         "q.yaml",
     )
     phrases = [r.phrase for r in load_query_config(p).query_groups[0].rules]

@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 import argparse
 import logging
 import shutil
@@ -94,7 +92,8 @@ def parse_args() -> argparse.Namespace:
         )
     )
     parser.add_argument(
-        "crosswalk", help="Path to the section crosswalk CSV (e.g. configs/section_crosswalk.csv)"
+        "crosswalk",
+        help="Path to the section crosswalk CSV (e.g. configs/section_crosswalk.csv)",
     )
     parser.add_argument(
         "--output-dir", default="output", help="Root output directory (default: output)"
@@ -128,7 +127,9 @@ def process_for_web(output_dir: Path, crosswalk_path: Path) -> Path:
         new_group=SRM_NEW_GROUP,
     )
     other_srm = result.pop("match_other_srm")
-    result.insert(result.columns.get_loc(f"match_{SRM_NEW_GROUP}"), "match_other_srm", other_srm)
+    result.insert(
+        result.columns.get_loc(f"match_{SRM_NEW_GROUP}"), "match_other_srm", other_srm
+    )
     # cryosphere_modification is a composite too: move it next to weather modification, with
     # the other non-SRM, non-CDR flags.
     cryosphere = result.pop("match_cryosphere_modification")
