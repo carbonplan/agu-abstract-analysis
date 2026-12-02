@@ -37,11 +37,7 @@ WEB_DROPPED_COLUMNS = [
     "abstract_text",
     "match_land_cdr",
     "match_mcdr",
-    # climate_engineering_general: no web flag for general climate engineering, and the web
-    # all_climate_engineering doesn't count those abstracts either (see step 4).
     "match_climate_engineering_general",
-    # The groups other_srm and mcdr_other are made of; on the web they're covered by
-    # match_other_srm / match_other_or_general_mcdr.
     "match_sunshades",
     "match_sea_ice_albedo_enhancement",
     "match_general_albedo_mod",
@@ -50,9 +46,6 @@ WEB_DROPPED_COLUMNS = [
     "match_doc",
     "match_biomass_sinking",
     "match_artificial_upwelling",
-    # The groups cryosphere_modification is made of, besides
-    # sea_ice_albedo_enhancement (above); on the web they're covered by
-    # match_cryosphere_modification.
     "match_other_sea_ice_modification",
     "match_glacier_modification",
 ]
@@ -73,20 +66,19 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Prepare output/overridden/abstracts_all_years_filtered_flagged_overridden.parquet "
-            "for the web: simplify the AGU section codes in program_code into categories, via "
-            "a crosswalk CSV (keeping the original code in program_code_original), replace "
-            "match_srm_general with match_general_srm (true only if no other SRM flag, "
-            "other_srm included, is; match_other_srm is kept), drop "
-            "match_climate_engineering_general (and recompute match_all_climate_engineering "
-            "without it), replace match_mcdr_general and "
-            "match_mcdr_other with "
-            "match_other_or_general_mcdr, replace match_general_cdr_all with match_general_cdr "
-            "(true only if no specific CDR flag is), and write "
-            "output/processed_for_web/"
-            "agu_climate_engineering_abstracts.parquet, plus a "
-            "copy of the crosswalk. Drops program_code (same as program_code_category) and "
-            "has_abstract_text, abstract_text, match_land_cdr, match_mcdr, and the groups "
-            "the composites other_srm, mcdr_other and cryosphere_modification are made of "
+            "for the web: "
+            "* simplify the AGU section codes in program_code into categories, via "
+            "  a crosswalk CSV (keeping the original code in program_code_original)"
+            "* replace match_srm_general with match_general_srm (true only if no other SRM flag, "
+            "  other_srm included, is; match_other_srm is kept)"
+            "* drop match_climate_engineering_general (and recompute match_all_climate_engineering "
+            "  without it)"
+            "* replace match_mcdr_general and match_mcdr_other with match_other_or_general_mcdr,"
+            "* replace match_general_cdr_all with match_general_cdr (true only if no specific CDR flag is), and "
+            "* write output/processed_for_web/agu_climate_engineering_abstracts.parquet, plus a "
+            "  copy of the crosswalk. "
+            "* drop program_code (same as program_code_category) and has_abstract_text, abstract_text, match_land_cdr,"
+            " match_mcdr, and the groups that the composites other_srm, mcdr_other and cryosphere_modification are made of "
             "(sunshades, ..., glacier_modification). "
             "Never modifies the input file."
         )
@@ -184,7 +176,7 @@ def process_for_web(output_dir: Path, crosswalk_path: Path) -> Path:
 
     # 8. Drop columns the web version doesn't need: program_code (after step 2 it's the same
     #    as program_code_category), has_abstract_text (always true after filter.py), the
-    #    abstract text itself (not published), the intermediate composites
+    #    abstract text itself, the intermediate composites
     #    match_land_cdr and match_mcdr (all_cdr still covers them), match_climate_engineering_
     #    general (no web flag, step 4), and the groups that other_srm, mcdr_other and
     #    cryosphere_modification are made of (covered by those composites' own columns).

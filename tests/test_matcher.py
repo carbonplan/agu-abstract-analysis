@@ -23,7 +23,7 @@ def test_flag_abstracts_adds_only_group_columns(make_abstract_record):
     config = make_config(
         [
             QueryGroup(
-                name="solar_geo",
+                name="srm",
                 rules=[QueryRule("solar geoengineering"), QueryRule("SAI")],
             )
         ]
@@ -31,8 +31,8 @@ def test_flag_abstracts_adds_only_group_columns(make_abstract_record):
 
     result = flag_abstracts(df, config)
 
-    assert "match_solar_geo" in result.columns
-    assert result["match_solar_geo"].iloc[0]
+    assert "match_srm" in result.columns
+    assert result["match_srm"].iloc[0]
     # No per-phrase columns -- flags are group-only now.
     assert "match_solar_geoengineering" not in result.columns
     assert "match_sai" not in result.columns
@@ -56,7 +56,7 @@ def test_flag_abstracts_group_flag_true_if_any_phrase_matches(make_abstract_reco
     config = make_config(
         [
             QueryGroup(
-                name="solar_geo",
+                name="srm",
                 rules=[QueryRule("solar geoengineering"), QueryRule("SAI")],
             )
         ]
@@ -66,7 +66,7 @@ def test_flag_abstracts_group_flag_true_if_any_phrase_matches(make_abstract_reco
 
     # OR logic: matching just one of the group's phrases is enough to set the
     # group flag; matching none leaves it False.
-    assert list(result["match_solar_geo"]) == [True, False]
+    assert list(result["match_srm"]) == [True, False]
 
 
 def test_flag_abstracts_false_when_no_phrase_matches(make_abstract_record):
@@ -82,7 +82,7 @@ def test_flag_abstracts_false_when_no_phrase_matches(make_abstract_record):
     config = make_config(
         [
             QueryGroup(
-                name="solar_geo",
+                name="srm",
                 rules=[QueryRule("solar geoengineering"), QueryRule("SAI")],
             )
         ]
@@ -90,7 +90,7 @@ def test_flag_abstracts_false_when_no_phrase_matches(make_abstract_record):
 
     result = flag_abstracts(df, config)
 
-    assert not result["match_solar_geo"].iloc[0]
+    assert not result["match_srm"].iloc[0]
 
 
 def test_flag_abstracts_searches_title_and_abstract_text_only(make_abstract_record):
@@ -108,7 +108,7 @@ def test_flag_abstracts_searches_title_and_abstract_text_only(make_abstract_reco
     config = make_config(
         [
             QueryGroup(
-                name="solar_geo",
+                name="srm",
                 rules=[QueryRule("solar geoengineering"), QueryRule("SAI")],
             )
         ]
@@ -118,7 +118,7 @@ def test_flag_abstracts_searches_title_and_abstract_text_only(make_abstract_reco
 
     # session_name/authors_affiliations_raw must not be searched, per the
     # documented QUERY MATCHING RULES.
-    assert not result["match_solar_geo"].iloc[0]
+    assert not result["match_srm"].iloc[0]
 
 
 def test_flag_abstracts_handles_multiple_groups_independently(make_abstract_record):
@@ -133,7 +133,7 @@ def test_flag_abstracts_handles_multiple_groups_independently(make_abstract_reco
     )
     config = make_config(
         [
-            QueryGroup(name="solar_geo", rules=[QueryRule("solar geoengineering")]),
+            QueryGroup(name="srm", rules=[QueryRule("solar geoengineering")]),
             QueryGroup(
                 name="enhanced_rock_weathering",
                 rules=[QueryRule("enhanced rock weathering")],
@@ -143,7 +143,7 @@ def test_flag_abstracts_handles_multiple_groups_independently(make_abstract_reco
 
     result = flag_abstracts(df, config)
 
-    assert not result["match_solar_geo"].iloc[0]
+    assert not result["match_srm"].iloc[0]
     assert result["match_enhanced_rock_weathering"].iloc[0]
 
 

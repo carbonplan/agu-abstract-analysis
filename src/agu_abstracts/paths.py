@@ -42,7 +42,7 @@ def compiled_filtered_path(output_dir: Path) -> Path:
 
 
 def compiled_flagged_path(output_dir: Path) -> Path:
-    """Written by scripts/flag.py, read by scripts/override.py and scripts/export.py."""
+    """Written by scripts/flag.py, read by scripts/override.py."""
     return output_dir / "flagged" / "abstracts_all_years_filtered_flagged.parquet"
 
 
@@ -54,7 +54,7 @@ def compiled_flagged_config_path(output_dir: Path) -> Path:
 
 def overridden_path(output_dir: Path) -> Path:
     """Written by scripts/override.py (the flagged file with the manual overrides applied),
-    read by scripts/process_for_web.py, scripts/subset.py and scripts/export.py."""
+    read by scripts/process_for_web.py and scripts/subset.py."""
     return (
         output_dir
         / "overridden"
@@ -76,7 +76,7 @@ def override_report_path(output_dir: Path) -> Path:
 
 def processed_for_web_path(output_dir: Path) -> Path:
     """Written by scripts/process_for_web.py (the overridden file prepared for the web:
-    simplified sections, web flags, and unneeded columns dropped), read by scripts/export.py."""
+    simplified sections, web flags, and unneeded columns dropped)."""
     return (
         output_dir / "processed_for_web" / "agu_climate_engineering_abstracts.parquet"
     )
@@ -89,7 +89,7 @@ def processed_for_web_crosswalk_copy_path(output_dir: Path) -> Path:
 
 
 def subset_to_flagged_path(output_dir: Path) -> Path:
-    """Written by scripts/subset.py, read by scripts/export.py."""
+    """Written by scripts/subset.py."""
     return (
         output_dir
         / "subset_to_flagged"
