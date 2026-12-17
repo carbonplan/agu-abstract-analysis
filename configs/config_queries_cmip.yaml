@@ -1,0 +1,488 @@
+# AGU Abstracts - query configuration (used only by scripts/flag.py, passed as its first argument)
+
+# Query groups: each key is a topic name, each value is a list of rules.
+# One match_<group> flag column per group, True if ANY of its rules matches.
+#
+# A rule is either a plain phrase, which matches if the phrase appears:
+#     - enhanced rock weathering
+# or a phrase with conditions:
+#     - phrase: enhanced weathering
+#       also_needs_any: [co2 removal, carbon dioxide removal]  # at least one must also appear
+#       unless_any: [paleoclimate, glacial]                    # none of these may appear
+#
+# Phrases are searched for in the title + abstract text, as whole phrases:
+# case-insensitive, any spaces/hyphens between words, nothing extra inside a word
+# ("geoengineering" doesn't match "geo-engineering"; add "geo engineering" for that).
+# En/em dashes and other Unicode dashes count as hyphens. Plurals only where marked:
+# "intervention(s)" matches "intervention" and "interventions".
+
+queries:
+  cmip:
+    - CMIP
+    - CMIPs
+    - CMIPx
+    - Coupled Model Intercomparison Project(s)
+    - Coupled Model Inter-comparison Project(s)
+    - Coupled Models Intercomparison Project(s)
+    - Coupled Climate Model Intercomparison Project(s)
+    - phrase: Climate Model Intercomparison Project(s)
+      unless_any: [Chemistry and Climate Model Intercomparison Project, Chemistry Climate Model Intercomparison Project, Deep Time Climate Model Intercomparison Project, Weather and Climate Model Intercomparison Project]
+    - phrase: Climate Model Inter-comparison Project(s)
+      unless_any: [Chemistry and Climate Model Inter-comparison Project, Chemistry Climate Model Inter-comparison Project, Deep Time Climate Model Inter-comparison Project, Weather and Climate Model Inter-comparison Project]
+    - Coupled Model Intercomparision Project
+    - Coupled Model Intercomparsion Project
+    - CMIP7
+    - CMIP6
+    - CMIP5
+    - CMIP3
+    - CMIP2
+    - CMIP1
+    # Misspellings found in the abstracts. Not "cimp", "cmpi" or "cmp6" alone: those are other
+    # things (Central Iapetus Magmatic Province, an interferometry method, a pyranometer).
+    #- CIMP5
+    #- CIMP6
+    #- CMPI5
+    #- CMPI6
+
+  general_mips:
+    - phrase: Model Intercomparison Project(s)
+      unless_any: [Coupled Model Intercomparison Project, Climate Model Intercomparison Project]
+    - phrase: Model Inter-comparison Project(s)
+      unless_any: [Coupled Model Inter-comparison Project, Climate Model Inter-comparison Project]
+    - Modelling Intercomparison Project(s)
+    - Modeling Intercomparison Project(s)
+    - Modelling Inter-comparison Project(s)
+    - Modeling Inter-comparison Project(s)
+
+
+  # Part of CMIP6 DECK
+  amip:
+    - Atmospheric Model Intercomparison Project
+    - AMIP
+    - AMIP1
+    - AMIP2
+    - AMIP3
+    - AMIP5
+    - AMIP6
+
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  aerchemmip:
+    - Aerosol and Chemistry Model Intercomparison Project
+    - Aerosol Chemistry Model Intercomparison Project
+    - AerChemMIP
+    - AerChemMIP2
+
+  agmip:
+    - AgMIP
+    - AgMIP1
+    - AgMIP2
+    - Agricultural Model Intercomparison and Improvement Project
+
+  artmip:
+    - Atmospheric River Tracking Method Intercomparison Project
+    - ARTMIP
+  
+  #CMIP6 endorsed MIP, CMIP7 registered MIP
+  c4mip:
+    - C4MIP
+    - Coupled Climate-Carbon Cycle Model Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  cdrmip:
+    - CDRMIP
+    - CDRMIP2
+    - CDR-MIP
+    - Carbon Dioxide Removal Model Intercomparison Project
+    - ZECMIP #joint sponsorship for CMIP6 with c4mip
+    - Zero Emissions Commitment Model Intercomparison Project  #joint sponsorship for CMIP6 with c4mip
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  cfmip:
+    - CFMIP
+    - CFMIP1
+    - CFMIP2
+    - CFMIP3
+    - Cloud Feedback Model Intercomparison Project
+    - Cloud Feedback Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  cordex:
+    - CORDEX
+    - Coordinated Regional Climate Downscaling Experiment
+    - Coordinated Regional Downscaling Experiment
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  damip:
+    - DAMIP
+    - Detection and Attribution Model Intercomparison Project
+    - CovidMIP
+    - COVID-MIP
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  dcpp:
+    - Decadal Climate Prediction Project
+    - DCPP
+
+  deepmip:
+    - Deep-Time Model Intercomparison Project
+    - DeepMIP
+    - Deep-Time Model and Data Intercomparison Project
+    - Deep Time Climate Model Intercomparison Project
+
+  # CMIP7 registered MIP
+  firemip:
+    - FireMIP
+    - Fire Model Intercomparison Project
+    - Fire Modeling Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  geomip:
+    - GeoMIP
+    - GeoMIP6
+    - GeoMIP7
+    - Geoengineering Model Intercomparison Project
+    - Geoengineering Modelling Intercomparison Project
+  
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  highresmip:
+    - HighResMIP
+    - HiResMIP                              # variant spelling
+    - High Resolution Model Intercomparison Project
+
+  isimip:
+    - ISIMIP
+    - ISIMIP2
+    - ISIMIP3
+    - ISIMIP4
+    - ISI-MIP
+    - ISI-MIP2
+    - ISI-MIP3
+    - ISI-MIP4
+    - Inter-Sectoral Impact Model Intercomparison Project
+    - Inter-Sectoral Impacts Model Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  ismip: 
+    - phrase: Ice Sheet Model Intercomparison Project
+      unless_any: [Marine Ice Sheet Model Intercomparison Project, Pliocene Ice Sheet Model Intercomparison Project]
+    - ISMIP                                 # the general Ice Sheet MIP, outside its CMIP phases
+    - ISMIP6
+    - ISMIP7
+    - InitMIP                               # ISMIP6's first exercise
+    - ABUMIP                                # Antarctic BUttressing MIP, part of ISMIP6
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  lumip:
+    - LUMIP
+    - Land Use Model Intercomparison Project
+
+  mismip:
+    - Marine Ice Sheet Model Intercomparison Project
+    - MISMIP
+
+  mstmip:
+    - Multi-scale Synthesis and Terrestrial Model Intercomparison Project
+    - MsTMIP
+
+  # CMIP6 endorsed MIP
+  omip:
+    - OMIP
+    - OMIP1
+    - OMIP2
+    - phrase: Ocean Model Intercomparison Project
+      unless_any: [Shelf-Ocean Model Intercomparison Project, Sheet-Ocean Model Intercomparison Project, Arctic Ocean Model Intercomparison Project, Southern Ocean Model Intercomparison Project]
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  pamip:
+    - PAMIP
+    - Polar Amplification Model Intercomparison Project
+    - PAMIP1
+    - PAMIP2
+
+  pliomip:
+    - Pliocene Model Intercomparison Project
+    - PlioMIP
+    - PlioMIP1
+    - PlioMIP2
+    - PlioMIP3
+    - Pliocene Modelling Intercomparison Project
+    - Pliocene Modeling and Intercomparison Project
+    - Pliocene Model Inter-comparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  pmip:
+    - PMIP
+    - PMIP2
+    - PMIP3
+    - PMIP4
+    - PMIP5
+    - PMIP6
+    - Paleoclimate Modelling Intercomparison Project
+    - Paleoclimate Modeling Intercomparison Project
+    - Paleoclimate Model Intercomparison Project
+    - Palaeoclimate Modelling Intercomparison Project
+
+  #CMIP7 registered MIP
+  ramip:
+    - RAMIP
+    - Regional Aerosol Model Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  rfmip:
+    - RFMIP
+    - Radiative Forcing Model Intercomparison Project
+
+  # CMIP6 endorsed MIP
+  scenariomip:
+    - ScenarioMIP
+    - Scenario Model Intercomparison Project
+
+  tamip:
+    - Transpose-AMIP
+    - TAMIP
+
+  # CMIP7 registered MIP
+  tipmip:
+    - TIPMIP
+    - Tipping Point Model Intercomparison Project
+    - Tipping Point Modelling Intercomparison Project
+
+  # CMIP6 endorsed MIP, CMIP7 registered MIP
+  volmip:
+    - VolMIP
+    - Volcanic Forcing Model Intercomparison Project
+    - Model Intercomparison Project on the Climatic Response to Volcanic Forcing
+    - HT-MIP
+    - HTMIP
+    - Hunga-Tonga-MIP
+
+  wisomip:
+    - WISOMIP
+    - Water Isotope Model Intercomparison Project
+
+  isomip:
+    - ISOMIP
+    - Ice Shelf-Ocean Model Intercomparison Project
+
+  rcemip:
+    - Radiative-Convective Equilibrium Model Intercomparison Project
+    - RCEMIP
+
+  other_cmip_affiliated_mips:
+    - ACIPPEMIP  #CMIP7 registered MIP
+    - ACI-PPEMIP #CMIP7 registered MIP
+
+    - AERAMIP #CMIP7 registered MIP
+    - AERA-MIP #CMIP7 registered MIP
+
+    - CERESMIP #CMIP7 registered MIP
+
+    - DesertMIP                             # CMIP7 registered MIP
+
+    - DynVarMIP   # CMIP6 endorsed MIP
+    - Dynamics and Variability Model Intercomparison Project   # CMIP6 endorsed MIP
+
+    - FAFMIP # CMIP6 endorsed MIP
+    - Flux-Anomaly-Forced Model Intercomparison Project # CMIP6 endorsed MIP
+
+    - FASTMIP                             # CMIP7 registered MIP
+
+    - FishMIP                             # CMIP7 registered MIP
+
+    - Glacier Model Intercomparison Project #CMIP7 registered MIP
+    - GlacierMIP #CMIP7 registered MIP
+    - GlacierMIP2 #CMIP7 registered MIP
+    - GlacierMIP3
+    - Glacier Modelling Intercomparison Project #CMIP7 registered MIP
+    - Glacier Modelling Inter-comparison Project #CMIP7 registered MIP
+
+    - GMMIP #CMIP6 endorsed MIP
+    - Global Monsoons Model Intercomparison Project #CMIP6 endorsed MIP
+
+    - Irrigation Model Intercomparison Project #CMIP7 registered MIP
+    - IRRMIP #CMIP7 registered MIP
+
+    - LS3MIP # CMIP6 endorsed MIP
+    - Land Surface, Snow, and Soil Moisture Model Intercomparison Project # CMIP6 endorsed MIP
+    - Land Surface Snow and Soil Moisture Model Intercomparison Project # CMIP6 endorsed MIP
+    - Snow and Soil Moisture Model Intercomparison Project # CMIP6 endorsed MIP
+    - Snow and Soil Moisture Intercomparison Project # CMIP6 endorsed MIP
+
+    - Land Model Intercomparison Project #CMIP7 registered MIP
+    - LMIP                                  # CMIP7 registered MIP
+
+    - LongRunMIP # CMIP7 registered MIP
+
+    - MethaneMIP # CMIP7 registered MIP
+
+    - Marine Ice Sheet-Ocean Model Intercomparison Project # CMIP7 registered MIP
+    - MISOMIP # CMIP7 registered MIP
+    - MISOMIP1 # CMIP7 registered MIP
+    - MISOMIP2 # CMIP7 registered MIP
+
+    - Model Uncertainty Model Intercomparison Project # CMIP7 registered MIP
+    - MuMIP # CMIP7 registered MIP
+
+    - North Atlantic Hosing Model Intercomparison Project # CMIP7 registered MIP
+    - NaHosMIP # CMIP7 registered MIP
+
+    - PolMIP # CMIP7 registered MIP
+    - Policy-Aligned Model Intercomparison Project # CMIP7 registered MIP
+
+    - Perturbed Parameter Ensemble Model Intercomparison Project                              # CMIP7 registered MIP
+    - PPEMIP                                # CMIP7 registered MIP
+    
+    - SIMIP # CMIP6 endorsed MIP, CMIP7 registered MIP
+    - Sea-Ice Model Intercomparison Project # CMIP6 endorsed MIP, CMIP7 registered MIP
+
+    - SOFIAMIP # CMIP7 registered MIP
+    - Southern Ocean Freshwater Input from Antarctica Model Intercomparison Project #CMIP7 registered MIP
+
+    - SP-MIP # CMIP7 registered MIP
+    - Soil Parameter Model Intercomparison Project #CMIP7 registered MIP
+
+    - TBIMIP # CMIP7 registered MIP
+    - Tropical Basin Interaction Model Intercomparison Project #CMIP7 registered MIP
+
+    - WhatIfMIP # CMIP7 registered MIP
+    - What If Modeling Intercomparison Project #CMIP7 registered MIP
+
+    - Warming-Induced Emissions Model Intercomparison Project #CMIP7 registered MIP
+    - WIEMIP #CMIP7 registered MIP
+    - WIE-MIP #CMIP7 registered MIP
+
+  other_cmip_unaffiliated_mips:
+    - Atmospheric Chemistry and Climate Model Intercomparison Project
+    - ACCMIP
+
+    - AMOC Model Intercomparison Project
+    - AMOCMIP
+
+    - Dynamical Core Model Intercomparison Project
+    - DCMIP
+    - DCMIP2016
+    - DCMIP2025
+
+    - Distributed Model Intercomparison Project
+    - DMIP
+    - DMIP1
+    - DMIP2
+
+    - Forced Component Estimation Statistical Methods Intercomparison Project
+    - ForceSMIP
+
+    - Green's Function Model Intercomparison Project
+    - GFMIP
+
+    - Linear Antarctic Response Model Intercomparison Project
+    - LARMIP
+    - LARMIP2
+
+    - Large Ensemble Single Forcing Model Intercomparison Project
+    - LESFMIP
+
+    - Miocene Model Intercomparison Project
+    - MioMIP
+    - MioMIP1
+    - MioMIP2
+    - Miocene Modelling Intercomparison Project
+
+    - Ocean Carbon-Cycle Model Intercomparison Project
+    - OCMIP
+    - OCMIP2
+
+    - Precipitation Driver and Response Model Intercomparison Project
+    - PDRMIP
+    - Precipitation Driver Response Model Intercomparison Project
+
+    - Pliocene Ice Sheet Model Intercomparison Project
+    - PLISMIP
+
+    - Surface Mass Balance Intercomparison Project
+    - SMBMIP
+    - Surface Mass Balance Model Intercomparison Project
+
+    - Subglacial Hydrology Model Intercomparison Project
+    - SHMIP
+
+    - Snow Model Intercomparison Project
+    - SnowMIP
+    - SnowMIP2
+    - Snow Models Intercomparison Project
+
+    - GTMIP
+    - MCSMIP
+    - Mesoscale Convective Systems Tracking Method Intercomparison
+    - NMIP
+    - NMIP2
+    - NMIP3
+    - N2O Model Intercomparison Project
+    - Nitrogen Model Intercomparison Project
+    - POLARCAT Model Intercomparison Project
+    - WrPMIP
+    - Warming Permafrost Model Intercomparison Project
+    - HAPPIMIP
+    - HAPPI-MIP
+    - ISA-MIP
+    - ALMIP
+    - ALMIP2
+    - Asia-MIP
+    - GrSMBMIP
+    - OCO2MIP
+    - Nelson-MIP
+    - TRACMIP
+    - AIMIP
+    - AI Model Intercomparison Project
+    - SOMIP
+    - Southern Ocean Model Intercomparison Project(s)
+    - AOMIP
+    - Arctic Ocean Model Intercomparison Project(s)
+
+##TO DECIDE: what about VIACS AB?
+
+query_nesting:
+
+  all_cmip_affiliated_mips:
+    - aerchemmip
+    - amip
+    - c4mip
+    - cdrmip
+    - cfmip
+    - cordex
+    - damip
+    - dcpp
+    - ismip
+    - firemip
+    - geomip
+    - highresmip
+    - lumip
+    - omip
+    - pamip
+    - pliomip
+    - pmip
+    - ramip
+    - rfmip
+    - scenariomip
+    - tamip
+    - tipmip
+    - volmip
+    - other_cmip_affiliated_mips
+
+  all_cmip_unaffiliated_mips:
+    - agmip
+    - artmip
+    - deepmip
+    - isimip
+    - isomip
+    - mstmip
+    - mismip
+    - rcemip
+    - wisomip
+    - other_cmip_unaffiliated_mips
+
+  mips:
+    - cmip
+    - all_cmip_affiliated_mips
+    - all_cmip_unaffiliated_mips
+    - general_mips
